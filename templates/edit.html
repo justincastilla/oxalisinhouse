@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit {{ page }}</title>
+<style>
+ body { font-family: ui-sans-serif, system-ui, sans-serif; background:#0f1115; color:#e8e6e1; max-width:46rem; margin:2rem auto; padding:0 1rem; }
+ a { color:#7ee0a3; }
+ textarea { width:100%; min-height:26rem; background:#181b21; color:#e8e6e1; border:1px solid #262a31; border-radius:8px; padding:.75rem; font-family:ui-monospace, monospace; font-size:.95rem; }
+ button { background:#7ee0a3; color:#0f1115; border:0; border-radius:6px; padding:.5rem 1rem; font-weight:600; cursor:pointer; margin-right:.5rem; }
+</style>
+</head>
+<body>
+<p><a href="/">&larr; all pages</a></p>
+<h1>Editing: {{ page }}</h1>
+<form method="post" action="/save/{{ page }}">
+  <textarea name="text">{{ text }}</textarea>
+  <p>
+    <button>Save</button>
+    <button formaction="/preview/{{ page }}" formmethod="get">Preview</button>
+  </p>
+</form>
+</body>
+</html>

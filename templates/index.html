@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oxalis Site Service</title>
+<style>
+ body { font-family: ui-sans-serif, system-ui, sans-serif; background:#0f1115; color:#e8e6e1; max-width:42rem; margin:2rem auto; padding:0 1rem; }
+ a { color:#7ee0a3; }
+ ul { list-style:none; padding:0; }
+ li { background:#181b21; margin:.4rem 0; padding:.6rem .9rem; border-radius:8px; display:flex; justify-content:space-between; }
+ form { display:inline-block; margin-top:1rem; }
+ input, textarea { background:#181b21; color:#e8e6e1; border:1px solid #262a31; border-radius:6px; padding:.5rem; }
+ button { background:#7ee0a3; color:#0f1115; border:0; border-radius:6px; padding:.5rem 1rem; font-weight:600; cursor:pointer; }
+ textarea { width:100%; min-height:22rem; font-family:ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>🌱 Oxalis Site Service</h1>
+<p>Content for <a href="https://oxalisinhouse.com">oxalisinhouse.com</a></p>
+<ul>
+{% for p in pages %}
+  <li><a href="/edit/{{ p.name }}">{{ p.name }}</a><span>{{ p.size }} B</span></li>
+{% endfor %}
+</ul>
+<form method="post" action="/new">
+  <input name="name" placeholder="new-page-slug" required>
+  <button>Create page</button>
+</form>
+<form method="post" action="/publish" style="margin-left:.5rem">
+  <button>⬆ Build &amp; Publish</button>
+</form>
+</body>
+</html>
